@@ -1,0 +1,15 @@
+[submodule "apps/api"]
+	path = apps/api
+	url = git@github.com:David-Ostos/arabicagc-api.git
+[submodule "apps/laboratorio"]
+	path = apps/laboratorio
+	url = git@github.com:David-Ostos/arabicagc-laboratorio.git
+[submodule "apps/arabicagc-dashboard"]
+	path = apps/arabicagc-dashboard
+	url = git@github.com:David-Ostos/arabicagc-dashboard.git
+[submodule "apps/arabica-old"]
+	path = apps/arabica-old
+	url = git@github.com:David-Ostos/arabica.git
+[submodule "apps/arabicagc.com"]
+	path = apps/arabicagc.com
+	url = git@github.com:David-Ostos/arabicagc.git

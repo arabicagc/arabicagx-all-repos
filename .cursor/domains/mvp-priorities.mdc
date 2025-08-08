@@ -1,0 +1,133 @@
+---
+description:
+  globs:
+  alwaysApply: false
+---
+
+# 🎯 PRIORIDADES MVP ACTUALES
+
+## **🚨 CRÍTICO ABSOLUTO**
+
+### **1. Dashboard Laboratorio**
+
+**¿Por qué es CRÍTICO?**: Sin este dashboard, el flujo MVP está incompleto:
+
+```
+❌ Productores crean lotes → ⚠️ LAB NO PUEDE EVALUAR → ❌ Compradores no ven lotes
+```
+
+**Estado**: Estructura básica en `apps/laboratorio/` sin implementación
+
+**Implementación necesaria**:
+
+- Autenticación laboratorio con JWT (`requireRole(request, "LABORATORIO")`)
+- UI lista lotes pendientes evaluación (`status: PENDIENTE_REVISION`)
+- Formulario evaluación básico (puntaje, notas, aprobación)
+- Endpoint `/api/evaluaciones` completo
+
+**Archivos clave**:
+
+- `apps/laboratorio/app/` - Estructura presente
+- `apps/api/src/app/api/evaluaciones/route.ts` - Crear endpoint
+- Schema Prisma modelo `Evaluacion` - ✅ Ya existe
+
+### **2. Sistema Lotes Completo**
+
+**Estado**: Endpoints básicos, falta CRUD completo
+
+**Pendientes**:
+
+- Endpoints CRUD `/api/lotes` completos
+- Relaciones productor-lotes en Prisma ✅ (ya existe)
+- UI crear/gestionar lotes en frontend
+- Integración con sistema evaluaciones
+
+### **3. Integración Stripe**
+
+**Estado**: No implementado
+
+**Implementación necesaria**:
+
+- Configuración webhooks y productos
+- Endpoints `/api/payments/*`
+- Checkout flow frontend
+- Gestión transacciones completa
+
+## **🔄 HIGH PRIORITY**
+
+### **4. Sistema Favoritos Comprador**
+
+**Estado**: Modelo `LoteLike` existe, falta implementación
+
+**Pendientes**:
+
+- Endpoints `/api/favoritos` (POST/DELETE/GET)
+- UI favoritos en dashboard comprador
+- Store reactivo favoritos
+
+### **5. Gestión Completa Perfiles**
+
+**Estado**: Solo creación implementada
+
+**Pendientes**:
+
+- Endpoint PUT `/api/perfiles/{tipo}/update`
+- Endpoint DELETE `/api/perfiles/{tipo}` (soft delete)
+- UI modificación perfiles
+- Manejo eliminación con preservación datos
+
+## **📦 FUNCIONALIDADES AVANZADAS (MID)**
+
+### **6. Compras Privadas**
+
+- Invitaciones privadas productor-comprador
+- Sistema negociación precios
+- Estados especiales lotes ("RESERVADO", "EN_NEGOCIACION")
+
+### **7. Sistema Archivos** (POSTERGADO)
+
+**Estado**: Postergado hasta contratar VPS
+
+- Modelo `File` en Prisma
+- Storage local VPS
+- Endpoints upload/delete
+- Relaciones con perfiles/lotes
+
+## **⚡ PROGRESO ACTUAL**
+
+| Componente      | Estado | Progreso | Archivos Críticos               |
+| --------------- | ------ | -------- | ------------------------------- |
+| Backend API     | ✅     | 90%      | `apps/api/src/app/api/`         |
+| Schema Prisma   | ✅     | 100%     | `apps/api/prisma/schema.prisma` |
+| Frontend Legacy | 🔄     | 65%      | `apps/arabica-old/stores/`      |
+| Dashboard Lab   | ⚠️     | 10%      | `apps/laboratorio/app/`         |
+| Sistema Lotes   | ⚠️     | 30%      | Endpoints pendientes            |
+| Stripe Pagos    | ❌     | 0%       | No implementado                 |
+| Favoritos       | ⚠️     | 20%      | Modelo existe                   |
+
+## **🎯 FLUJO MVP TARGET**
+
+### **Objetivo**: Circuito End-to-End Funcional
+
+1. ✅ Productor se registra y crea perfil
+2. ⚠️ Productor crea lotes (pendiente endpoints)
+3. ⚠️ Laboratorio evalúa lotes (pendiente dashboard)
+4. ⚠️ Lotes aparecen en marketplace (pendiente integración)
+5. ✅ Comprador se registra y crea perfil
+6. ⚠️ Comprador ve lotes y favoritos (pendiente)
+7. ⚠️ Comprador procesa pago (pendiente Stripe)
+8. ⚠️ Confirmación y entrega (pendiente)
+
+## **📈 PRÓXIMA SESIÓN RECOMENDADA**
+
+**Prioridad 1**: Dashboard Laboratorio
+
+- **Tiempo estimado**: 1-2 días
+- **Impacto**: Desbloquea flujo MVP completo
+- **Archivos**: `apps/laboratorio/`, `/api/evaluaciones`
+
+**Prioridad 2**: Endpoints Lotes CRUD
+
+- **Tiempo estimado**: 1 día
+- **Impacto**: Productores pueden gestionar inventario
+- **Archivos**: `/api/lotes/route.ts`, frontend stores

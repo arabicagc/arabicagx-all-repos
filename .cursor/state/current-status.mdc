@@ -1,0 +1,108 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+# 📊 ESTADO ACTUAL DEL PROYECTO
+
+**Última actualización**: 23/07/2025
+**Versión contexto**: v2.0.0
+
+## **🎯 MÉTRICAS MVP**
+
+### **Progreso General**: ~50% Completado
+
+| Componente      | Estado | Progreso | Próximo Paso                 |
+| --------------- | ------ | -------- | ---------------------------- |
+| Backend API     | ✅     | 90%      | Endpoints lotes/evaluaciones |
+| Schema Prisma   | ✅     | 100%     | -                            |
+| Frontend Auth   | ✅     | 95%      | -                            |
+| Frontend Stores | 🔄     | 70%      | Migrar lotes/favoritos       |
+| Dashboard Lab   | ⚠️     | 10%      | **CRÍTICO** - Implementar    |
+| Sistema Lotes   | ⚠️     | 30%      | CRUD completo                |
+| Stripe Pagos    | ❌     | 0%       | Post-dashboard lab           |
+| DevOps VPS      | 📋     | 80%      | Contratar VPS                |
+
+## **🚨 BLOQUEADORES CRÍTICOS**
+
+### **1. Dashboard Laboratorio**
+
+- **Impacto**: Flujo MVP incompleto sin evaluación lotes
+- **Estimación**: 1-2 días implementación
+- **Archivos**: `apps/laboratorio/`, `/api/evaluaciones`
+
+### **2. Sistema Lotes CRUD**
+
+- **Impacto**: Productores no pueden gestionar inventario
+- **Estimación**: 1 día endpoints + 1 día frontend
+- **Archivos**: `/api/lotes/route.ts`, stores frontend
+
+## **✅ LOGROS RECIENTES**
+
+### **Sistema de Autenticación (100%)**
+
+- JWT custom operativo (sin NextAuth)
+- Google + credenciales funcionando
+- Stores reactivos actualizados
+- Cookies SSR implementadas
+
+### **Migración Arquitectónica**
+
+- VPS + Coolify documentado completamente
+- ✅ PostgreSQL local configurado y operativo
+- Sistema centralizado respuestas operativo
+- Supabase completamente eliminado
+
+## **📅 PLAN INMEDIATO (PRÓXIMAS 48H)**
+
+### **Sesión 1**: Dashboard Laboratorio
+
+- [ ] Implementar autenticación laboratorio
+- [ ] UI lista lotes pendientes
+- [ ] Formulario evaluación básico
+- [ ] Endpoint `/api/evaluaciones`
+
+### **Sesión 2**: Sistema Lotes
+
+- [ ] Endpoints CRUD `/api/lotes`
+- [ ] UI creación lotes frontend
+- [ ] Integración evaluaciones
+- [ ] Testing flujo end-to-end
+
+## **🔄 DEPENDENCIAS RESUELTAS**
+
+### **✅ Sin Bloqueos Técnicos**
+
+- Backend API operativo al 90%
+- Frontend auth 100% funcional
+- Base de datos con datos prueba poblados
+- Layouts SSR protegidos temporalmente
+
+### **⏸️ Dependencias Externas**
+
+- **VPS**: Contratación pendiente (no bloquea desarrollo)
+- **Stripe**: Configuración pendiente (post-laboratorio)
+- **Storage**: Evaluar VPS vs AWS S3 vs Cloudflare R2
+- **Cloudflare**: Plan gratuito para seguridad + CDN
+
+## **🎯 CRITERIO DE ÉXITO MVP**
+
+### **Flujo Target Funcional**
+
+```
+✅ Productor registra → ✅ Crea perfil → ⚠️ Crea lotes
+→ ⚠️ Laboratorio evalúa → ⚠️ Lotes marketplace
+→ ✅ Comprador registra → ✅ Crea perfil → ⚠️ Ve/compra lotes
+```
+
+### **MVP Completado Cuando**:
+
+- [x] Autenticación end-to-end funcional
+- [ ] Dashboard laboratorio operativo
+- [ ] Sistema lotes CRUD completo
+- [ ] Flujo evaluación laboratorio
+- [ ] Marketplace compradores básico
+- [ ] Transacciones Stripe básicas
+
+**Estado MVP**: 50% → Target 85% (próximas 2 semanas)

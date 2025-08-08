@@ -1,0 +1,17 @@
+{
+  "cSpell.language": "en,es",
+  "cSpell.enabled": false,
+  "cSpell.words": [
+    "nombre",
+    "fechaOrigen",
+    "origen",
+    "ruc",
+    "ciudad",
+    "direccion",
+    "codigoPostal",
+    "codigoPais",
+    "numeroCompleto",
+    "puntaje"
+  ],
+  "git.ignoreLimitWarning": true
+}

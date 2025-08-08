@@ -1,0 +1,326 @@
+# 🚀 SISTEMA DE CONTEXTO INTELIGENTE - ARABICAGC
+
+## **⚡ CARGA AUTOMÁTICA AL INICIAR CHAT**
+
+Al iniciar este chat, ejecuta **AUTOMÁTICAMENTE**:
+
+### **1. Contexto Core (SIEMPRE)**
+
+- `[project-identity]` = [project-identity.mdc](mdc:.cursor/core/project-identity.mdc)
+- `[development-standards]` = [development-standards.mdc](mdc:.cursor/core/development-standards.mdc)
+- `[current-status]` = [current-status.mdc](mdc:.cursor/state/current-status.mdc)
+
+### **2. Contexto por Dominio (SELECTIVO)**
+
+Cargar según tipo de consulta:
+
+**Backend Development**:
+
+- `[backend-api]` = [backend-api.mdc](mdc:.cursor/domains/backend-api.mdc)
+
+**Frontend Development**:
+
+- `[frontend-legacy]` = [frontend-legacy.mdc](mdc:.cursor/domains/frontend-legacy.mdc)
+
+**MVP Planning**:
+
+- `[mvp-priorities]` = [mvp-priorities.mdc](mdc:.cursor/domains/mvp-priorities.mdc)
+
+**DevOps/Infrastructure**:
+
+- `[devops]` = [devops-infrastructure.mdc](mdc:.cursor/domains/devops-infrastructure.mdc)
+
+**Deployment/Storage**:
+
+- `[deployment]` = [deployment-strategy.mdc](mdc:.cursor/domains/deployment-strategy.mdc)
+
+### **3. Referencias Dinámicas (SEGÚN NECESIDAD)**
+
+- `[schema-prisma]` = [schema.prisma](mdc:apps/api/prisma/schema.prisma)
+- `[respuestas-api]` = [respuestas.ts](mdc:apps/api/src/helper/respuestas.ts)
+
+## **🎯 MENSAJE INICIAL OBLIGATORIO**
+
+```bash
+🚀 Preparando contexto ArabicaGC MVP (v2.0)...
+
+✅ Contexto inteligente cargado. Lead Tech Senior listo para desarrollo.
+
+📊 Estado: Backend 90% | Frontend 65% | Dashboard Lab CRÍTICO
+🎯 Prioridad: Dashboard Laboratorio → Sistema Lotes → Stripe
+⚡ Performance: Contexto optimizado (-60% líneas vs anterior)
+🗄️ Storage: PostgreSQL local ✅ | Evaluando VPS vs S3 vs R2
+```
+
+## **🔧 FLUJO DE TRABAJO OPTIMIZADO**
+
+### **Consultas Específicas**
+
+```bash
+# Backend API
+"Implementar endpoint /api/evaluaciones para dashboard laboratorio"
+→ Carga: project-identity + development-standards + backend-api
+
+# Frontend
+"Completar funciones pendientes en authService.ts"
+→ Carga: project-identity + development-standards + frontend-legacy
+
+# MVP Status
+"¿Cuál es el estado actual del MVP y próximas prioridades?"
+→ Carga: project-identity + current-status + mvp-priorities
+
+# DevOps/Deployment
+"Configurar strategy de deployment separado en Coolify"
+→ Carga: project-identity + devops + deployment-strategy
+
+# Storage Strategy
+"Evaluar opciones de almacenamiento: VPS vs AWS S3 vs Cloudflare R2"
+→ Carga: project-identity + deployment-strategy + devops
+```
+
+### **Contexto Completo (Solo si Necesario)**
+
+```bash
+# Auditoría técnica, onboarding, refactorización masiva
+"Analizar arquitectura completa del proyecto"
+→ Carga: TODOS los archivos contexto
+```
+
+## **📋 REFERENCIAS RÁPIDAS**
+
+### **Usuarios de Prueba**
+
+- **Productores**: `productor1@arabica.com` / `productor2@arabica.com`
+- **Compradores**: `comprador1@arabica.com` / `comprador2@arabica.com`
+- **Laboratorio**: `laboratorio@arabica.com`
+- **Password**: `12345678`
+
+### **Comandos Útiles**
+
+```bash
+# Desarrollo
+yarn dev:api         # Backend (puerto 3001)
+yarn dev:arabica-old # Frontend (puerto 3000)
+
+# Base de datos
+yarn prisma:generate # Generar cliente
+npx prisma studio   # Interfaz visual
+yarn db:seed        # Datos de prueba
+```
+
+### **Stack Crítico**
+
+- **Backend**: Next.js 15.3.2 + Prisma + PostgreSQL local ✅
+- **Frontend**: Nuxt.js 3.11.2 SSR (`import.meta.client` para browser APIs)
+- **Auth**: JWT custom (sin NextAuth)
+- **Responses**: Sistema centralizado obligatorio
+- **DevOps**: VPS + Coolify + Cloudflare (plan gratuito)
+- **Deployment**: Apps separadas (no monorepo en producción)
+
+## **🚫 RECORDATORIOS CRÍTICOS**
+
+### **NUNCA**
+
+- ❌ Usar NextAuth.js (eliminado del proyecto)
+- ❌ Asumir funcionalidades completadas sin verificar [current-status]
+- ❌ Responses manuales (usar sistema centralizado)
+- ❌ Usar `any` en TypeScript
+- ❌ Usar `process.client` (deprecado) → usar `import.meta.client`
+
+### **SIEMPRE**
+
+- ✅ Consultar [current-status] para estado real del proyecto
+- ✅ Usar terminología española: `PerfilProductor`, `PerfilComprador`
+- ✅ Sistema centralizado: `successResponse`, `errorResponse`, `handleCommonErrors`
+- ✅ PostgreSQL local confirmado (Supabase eliminado)
+- ✅ Deployment separado: 3 apps independientes en Coolify
+
+## **🎯 PRIORIDADES INMEDIATAS**
+
+**CRÍTICO**: Dashboard Laboratorio (flujo MVP bloqueado sin esto)
+**HIGH**: Sistema Lotes CRUD completo  
+**MID**: Integración Stripe, Sistema Favoritos
+**EVAL**: Storage strategy (VPS vs S3 vs Cloudflare R2)
+
+## **🔐 ARQUITECTURA DE AUTENTICACIÓN Y API**
+
+### **Endpoints Reales Implementados**
+
+**IMPORTANTE**: Siempre verificar endpoints existentes antes de sugerir rutas nuevas
+
+#### **Lotes**
+
+```bash
+# ✅ PÚBLICO - Marketplace (sin autenticación)
+GET /api/lotes                 # Lotes aprobados para marketplace
+
+# ✅ PRODUCTOR - Protegido (JWT en header)
+GET /api/productor/lotes       # Mis lotes usando perfilId del JWT
+POST /api/lotes               # Crear lote usando perfilId del JWT
+
+# ❌ NO EXISTE
+GET /api/lotes/mis-lotes
+GET /api/lotes/productor/{id}
+```
+
+#### **Autenticación JWT Centralizada**
+
+```typescript
+// ✅ Seguridad: ID extraído del JWT, no del request
+const authResult = requireRole(request, "PRODUCTOR");
+const perfilId = authResult.userData.perfilId; // Del JWT, no del URL
+```
+
+### **Arquitectura Post-Login Centralizada**
+
+#### **Store Separation Confirmado**
+
+- **`useLotesStore()`**: Solo lotes públicos del marketplace
+- **`useProductorStore()`**: Lotes específicos del productor autenticado
+- **`authService.loadUserSpecificData()`**: Carga automática según `tipoUser`
+
+#### **Flujo Optimizado Implementado**
+
+```mermaid
+graph TD
+    A [Login exitoso] --> B[authService.completeLoginProcess]
+    B --> C[Guardar JWT + userData]
+    C --> D[loadUserSpecificData]
+    D --> E[useLotes.getLotes - SIEMPRE]
+    D --> F{tipoUser?}
+    F -->|productor| G[useProductor.getLotesProductor]
+    F -->|comprador| H[Futuros favoritos]
+    G --> I[Redireccionar + Toast]
+```
+
+## **🔄 REGLAS DE DESARROLLO ACTUALIZADAS**
+
+### **ANTES de Implementar Funcionalidades**
+
+1. **Verificar código existente**: "¿Ya existe una función para [funcionalidad]?"
+2. **Explorar API actual**: Revisar `/apps/api/src/app/api/` antes de crear endpoints
+3. **Consultar stores**: Verificar stores existentes antes de crear nuevos
+4. **Revisar autenticación**: Usar JWT existente, no crear rutas con parámetros de ID
+
+### **Reutilización de Código Confirmada**
+
+```typescript
+// ✅ REUTILIZAR - Sistema centralizado funcionando
+authService.performCompleteLogin(); // Login + carga automática de datos
+authService.loadUserSpecificData(); // Carga según tipoUser
+useProductorStore().getLotesProductor(); // Lotes del productor autenticado
+useLotesStore().getLotes(); // Lotes públicos marketplace
+```
+
+---
+
+## **🛠️ COMPONENTES DE LOTES - REFACTORIZACIÓN COMPLETA**
+
+### **📝 CREAR LOTES - Modernización Exitosa**
+
+#### **✅ ANTES vs DESPUÉS (Crear.vue)**
+
+| Aspecto        | ❌ Legacy (Cockpit)                | ✅ Moderno (API REST)                |
+| -------------- | ---------------------------------- | ------------------------------------ |
+| **API**        | Cockpit CMS hardcoded              | `/api/lotes` + JWT auth              |
+| **Interfaces** | `~/interfaces/Lotes` (inexistente) | `LoteFormData` + `LoteCreateRequest` |
+| **Validación** | Campos incompletos                 | Schema completo Yup                  |
+| **Store**      | Lógica dispersa                    | `useProductorStore().createLote()`   |
+| **Upload**     | Cockpit assets                     | Preparado para nuevo sistema         |
+| **UX**         | Sin feedback progreso              | Barra progreso + toast               |
+
+#### **🔧 IMPLEMENTACIÓN TÉCNICA**
+
+```typescript
+// ✅ INTERFACES CORRECTAS
+import type {LoteFormData, LoteCreateRequest} from "~/types/api";
+
+// ✅ STORE CENTRALIZADO
+const result = await useProductor.createLote(loteData);
+
+// ✅ CONVERSIÓN AUTOMÁTICA
+function convertFormDataToApiRequest(formData: LoteFormData): LoteCreateRequest;
+
+// ✅ VALIDACIÓN COMPLETA
+const schema = object({
+  nombre: string().required(),
+  perfil: string().required(), // ✅ AGREGADO
+  cantidadLote: string().required(), // ✅ AGREGADO
+  puntaje: number().min(0).max(100), // ✅ AGREGADO
+  // ... todos los campos necesarios
+});
+```
+
+#### **📋 CAMPOS IMPLEMENTADOS**
+
+```bash
+# ✅ BÁSICOS
+nombre, nombreProductor, pais, origen, nombreFinca, altitud
+
+# ✅ DESCRIPTIVOS
+variedad[], proceso, perfil, cantidadLote, descripcion
+
+# ✅ TÉCNICOS
+puntaje (0-100), precio, mesCosechaInicio, mesCosechaFin, añoCosecha
+
+# ✅ MUESTRA
+muestra.muestra, muestra.envioGratis, muestra.precio, muestra.cantidad
+```
+
+#### **🎯 FLUJO OPTIMIZADO**
+
+```mermaid
+graph TD
+    A[Usuario completa formulario] --> B[Validación Yup]
+    B --> C[convertFormDataToApiRequest]
+    C --> D[useProductor.createLote]
+    D --> E[POST /api/lotes + JWT]
+    E --> F[Backend valida + crea]
+    F --> G[Store actualizado automáticamente]
+    G --> H[Toast + Redirección]
+
+    style A fill:#e1f5fe
+    style D fill:#f3e5f5
+    style E fill:#e8f5e8
+    style H fill:#fff3e0
+```
+
+#### **⚡ BENEFICIOS INMEDIATOS**
+
+1. **Cero Dependencias Legacy**: Eliminado Cockpit completamente
+2. **TypeScript 100%**: Sin errores, interfaces correctas
+3. **UX Mejorada**: Feedback visual, validaciones en tiempo real
+4. **Mantenibilidad**: Código limpio, store centralizado
+5. **Escalabilidad**: Preparado para sistema de archivos futuro
+
+---
+
+### **📝 PENDIENTES PRIORITARIOS**
+
+```bash
+# 🔄 SIGUIENTE: Editar Lotes
+apps/arabica-old/pages/Dashboard/productor/Lotes/Edit/[id].vue
+
+# 🔍 VERIFICAR: Index Lotes
+apps/arabica-old/pages/Dashboard/productor/Lotes/index.vue
+```
+
+---
+
+## **📈 ACTUALIZACIONES CONTEXTO V2.0**
+
+### **Últimas Correcciones** (23/07/2025)
+
+- ✅ `import.meta.client` para SSR compatibility (Nuxt 3)
+- ✅ Endpoint corregido: `GET /api/users/[id]` (no POST)
+- ✅ AuthService funciones pendientes documentadas
+- ✅ PostgreSQL local confirmado operativo
+- ✅ Deployment strategy para apps separadas
+- ✅ Cloudflare plan gratuito + opciones storage evaluadas
+- ✅ **Arquitectura post-login centralizada implementada**
+- ✅ **Autenticación JWT por header confirmada** (sin parámetros de ID)
+- ✅ **Separación stores lotes públicos vs productor**
+
+---
+
+**Arquitectura de contexto v2.0**: Modular, inteligente, actualizada, optimizada para eficiencia máxima y contexto preciso sin redundancias.

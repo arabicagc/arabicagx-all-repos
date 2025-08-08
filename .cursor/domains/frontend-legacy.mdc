@@ -1,0 +1,127 @@
+# 🎨 FRONTEND LEGACY - NUXT.JS
+
+## **Estado**: 🔄 65% MIGRADO DESDE COCKPIT CMS
+
+### **Arquitectura Actual**
+
+- **Framework**: Nuxt.js 3.11.2 con SSR
+- **Estado**: Stores reactivos actualizados, formularios adaptados
+- **Autenticación**: Google + credenciales con authService centralizado
+- **Layouts**: Protegidos con `<ClientOnly>` (solución temporal SSR)
+
+### **Sistema de Autenticación Funcional**
+
+```typescript
+// authService centralizado
+await authService.loginWithCredentials(credentials);
+await authService.loginWithGoogle(googleData);
+
+// Stores reactivos
+const useUser = useUserStore();
+const useProductor = useProductorStore();
+const useComprador = useCompradorStore();
+
+// Cookies SSR para middleware
+authService.saveUserData(userData); // → setSSRCookies automático
+```
+
+### **Middleware SSR Operativo**
+
+```typescript
+// middleware/productor.ts y comprador.ts
+const userData = authService.getUserData(); // ← Centralizado
+const cookieData = getSSRCookies(); // ← Para recargas de página
+
+// Estructura consistente: dataUserSaved.user.tipoUser
+```
+
+### **Stores Reactivos Implementados**
+
+```typescript
+// user.ts - Store principal
+await useUser.fetchDataUser(); // Caché inteligente + fallback BD
+useUser.activateProfileModals(userData); // Modales automáticos
+
+// productor.ts / comprador.ts
+store.handleProfileCreationSuccess(data); // JWT refresh automático
+```
+
+### **Formularios Migrados**
+
+```vue
+<!-- ✅ Completados -->
+components/Modals/productor/RegistroPerfil/Formulario.vue
+components/Modals/comprador/RegistroPerfil/Formulario.vue pages/Auth/Login.vue
+pages/Auth/Registro.vue
+
+<!-- Validación Zod + nueva API + manejo errores estructurado -->
+```
+
+### **Layouts SSR Protegidos**
+
+```vue
+<!-- Solución temporal funcionando -->
+<template>
+  <ClientOnly>
+    <!-- Todo el contenido del layout -->
+  </ClientOnly>
+</template>
+```
+
+### **AuthService - Funciones Implementadas vs Pendientes**
+
+```typescript
+// ✅ Implementadas
+await authService.loginWithCredentials(credentials);
+await authService.loginWithGoogle(googleData);
+await authService.register(registerData);
+await authService.validateToken(token);
+authService.saveJwt(token);
+authService.saveUserData(user);
+authService.getUserData();
+authService.clearUserData();
+
+// ⚠️ Pendientes por implementar
+// - updateUserProfile() - Actualizar datos perfil
+// - deleteAccount() - Eliminación cuenta (soft delete)
+```
+
+### **Migración Pendiente (35%)**
+
+#### **Stores Legacy**
+
+- `stores/lotes.ts` → Migrar de Cockpit a `/api/lotes`
+- `stores/favoritos.ts` → Migrar a `/api/favoritos`
+- `stores/global.ts` → Eliminar referencias Cockpit
+
+#### **Componentes por Migrar**
+
+- **Lotes**: Creación, gestión, marketplace
+- **Favoritos**: Sistema likes comprador
+- **Perfiles**: Modificación/eliminación
+- **Dashboard**: Componentes específicos productor/comprador
+
+#### **Variables de Entorno**
+
+- Eliminar `VITE_COCKPIT_*`
+- Endpoints legacy en frontend
+- Interfaces Cockpit → API REST
+
+### **Próximos Pasos Frontend**
+
+1. **Completar funciones authService pendientes**
+2. **Migración stores lotes de Cockpit a nueva API**
+3. **Implementar sistema favoritos**
+4. **Refactorización SSR** (post-MVP)
+
+### **Arquitectura Target (Post-MVP)**
+
+- **SSR Completo**: Sin `<ClientOnly>` temporal
+- **Zero Cockpit**: Referencias completamente eliminadas
+- **Stores Modernos**: 100% API REST + JWT
+- **Performance**: Caché inteligente optimizado
+
+- **SSR Completo**: Sin `<ClientOnly>` temporal
+- **Zero Cockpit**: Referencias completamente eliminadas
+- **Stores Modernos**: 100% API REST + JWT
+- **Performance**: Caché inteligente optimizado

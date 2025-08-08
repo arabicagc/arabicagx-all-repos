@@ -1,0 +1,118 @@
+---
+description:
+  globs:
+  alwaysApply: false
+---
+
+# 🛠️ ESTÁNDARES DE DESARROLLO
+
+## **🔥 REGLAS CRÍTICAS (INQUEBRANTABLES)**
+
+### **Sistema Centralizado de Respuestas**
+
+```typescript
+// ✅ OBLIGATORIO - Usar siempre
+import {
+  successResponse,
+  errorResponse,
+  handleCommonErrors,
+} from "@/helper/respuestas";
+
+// Éxito
+return successResponse({data}, "Mensaje", status);
+
+// Error controlado
+return errorResponse({code: "AUTH", message: "..."}, status);
+
+// Error inesperado (try/catch)
+return handleCommonErrors(error, customFieldNames);
+
+// ❌ PROHIBIDO
+return NextResponse.json({error: "..."}, {status: 500});
+```
+
+### **Autenticación JWT Custom**
+
+```typescript
+// ✅ Validación de rutas protegidas
+import {requireRole, requireAuthenticated} from "@/lib/auth-helper";
+
+const authResult = requireRole(request, "PRODUCTOR");
+if (!authResult.success) {
+  return errorResponse(
+    {code: "AUTH", message: authResult.error},
+    authResult.status
+  );
+}
+```
+
+### **TypeScript Estricto**
+
+- ❌ **NUNCA** usar `any`
+- ✅ **SIEMPRE** interfaces específicas del proyecto
+- ✅ **SIEMPRE** validación Zod en backend
+
+### **Prisma & Base de Datos**
+
+- ✅ Usar `@prisma` con instancia centralizada
+- ✅ Terminología española: `PerfilProductor`, `PerfilComprador`
+- ✅ Usar `cleanAuditFields()` para eliminar campos internos
+
+## **📐 CONVENCIONES**
+
+### **Naming Conventions**
+
+- **Componentes**: `PascalCase`
+- **Funciones**: `camelCase`
+- **Variables**: `camelCase`
+- **Constantes**: `UPPER_SNAKE_CASE`
+- **Archivos**: `kebab-case.extension`
+
+### **Code Structure**
+
+- **React Server Components** preferidos
+- Evitar `'use client'` cuando sea posible
+- **Validaciones Zod** en todos los endpoints
+- **Error handling** centralizado
+
+### **SSR Compatibility**
+
+- Usar `import.meta.client` para browser APIs
+- Guards para `window`/`localStorage` en SSR
+- Fallbacks para datos no disponibles server-side
+
+## **🔧 HERRAMIENTAS**
+
+### **Context7 MCP**
+
+Usar para consultar documentación actualizada:
+
+- Next.js, Nuxt.js, Tailwind CSS, Prisma
+- Validar versiones antes de sugerir código
+
+### **Package Versions (Críticas)**
+
+- **Next.js**: 15.3.2 (apps/api, apps/laboratorio)
+- **Nuxt.js**: 3.11.2 (apps/arabica-old)
+- **Prisma**: 6.8.2
+- **TypeScript**: Modo estricto
+
+## **🚫 ANTI-PATRONES**
+
+### **Backend**
+
+- ❌ Usar NextAuth.js (eliminado del proyecto)
+- ❌ Responses manuales con NextResponse.json
+- ❌ Acceso directo a Prisma sin validación
+
+### **Frontend**
+
+- ❌ Acceso directo a localStorage en SSR
+- ❌ Stores sin computed reactivos
+- ❌ onMounted para datos críticos del render
+
+### **General**
+
+- ❌ Código duplicado entre archivos
+- ❌ Información hardcodeada
+- ❌ Comentarios obsoletos

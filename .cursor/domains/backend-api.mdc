@@ -1,0 +1,106 @@
+---
+description:
+  globs:
+  alwaysApply: false
+---
+
+# 🔐 BACKEND API - NEXT.JS
+
+## **Estado**: ✅ 90% COMPLETADO
+
+### **Arquitectura Implementada**
+
+- **Framework**: Next.js 15.3.2 con App Router
+- **Base de Datos**: PostgreSQL local + Prisma ORM v6.8.2
+- **Autenticación**: Sistema JWT custom (sin NextAuth)
+- **Respuestas**: Sistema centralizado con 3 tipos de errores
+
+### **Endpoints Funcionales**
+
+```typescript
+// ✅ Implementados y probados
+POST/GET /api/auth/*          // Autenticación completa
+POST/GET /api/perfiles/*      // Creación perfiles (productor/comprador)
+GET      /api/users/[id]      // Datos completos usuario
+POST     /api/auth/jwt-validate // Validación tokens
+
+// ⚠️ Pendientes críticos
+POST/GET /api/lotes          // CRUD completo lotes
+PUT      /api/users/[id]      // Modificar datos del usuario
+POST/GET /api/evaluaciones   // Sistema evaluaciones laboratorio
+POST/GET /api/favoritos      // Sistema favoritos comprador
+```
+
+### **Sistema de Autenticación**
+
+```typescript
+// Validación centralizada en auth-helper.ts
+const authResult = requireRole(request, "PRODUCTOR");
+if (!authResult.success) {
+  return errorResponse({code: "AUTH", message: authResult.error}, 401);
+}
+
+// Generación JWT
+const token = generateUserToken({
+  userId: user.id,
+  tipoUser: user.tipoUser,
+  verificado: user.verificado,
+  perfilId: perfil(user),
+  perfilCompleto: user.perfilCompleto,
+});
+```
+
+### **Validaciones Zod**
+
+```typescript
+// Estructura obligatoria para formularios de perfiles
+const schema = z.object({
+  nombre: z.string().min(1),
+  phoneNumber: z.object({
+    numero: z.string().min(1),
+    codigoArea: z.string(),
+    bandera: z.string().optional(), // ← IMPORTANTE: incluir bandera
+  }),
+  address: z.object({
+    direccion: z.string().min(1),
+    departamento: z.string().min(1),
+    provincia: z.string().min(1),
+    distrito: z.string().min(1),
+    codigoPostal: z.string().min(1),
+  }),
+});
+```
+
+### **Prisma Schema Crítico**
+
+```typescript
+// Modelos principales con terminología española
+model User {
+  tipoUser: UserType @default(USER)
+  perfilProductor: PerfilProductor?
+  perfilComprador: PerfilComprador?
+  perfilLaboratorio: PerfilLaboratorio?
+}
+
+model PerfilProductor {
+  ruc: String @unique    // ← Único por tabla
+  nombre: String @unique
+  address: Address?
+  phoneNumber: PhoneNumber?
+}
+```
+
+### **Datos de Prueba Poblados**
+
+- **Users**: 6 usuarios completos con perfiles
+- **Lotes**: 4 lotes de prueba con diferentes estados
+- **Passwords**: `12345678` (todos los usuarios)
+- **Status**: Base de datos funcional para testing MVP
+
+### **Pendientes Críticos Backend**
+
+1. **Endpoints Lotes**: CRUD completo con relaciones Prisma
+2. **Endpoints Evaluaciones**: Dashboard laboratorio
+3. **Endpoints Favoritos**: Sistema likes comprador
+4. **Migración Auth**: Usar sistema centralizado respuestas
+5. **File Upload**: Sistema archivos (post-VPS)

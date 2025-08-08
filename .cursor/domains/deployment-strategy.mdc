@@ -1,0 +1,229 @@
+---
+description:
+globs:[]
+alwaysApply: false
+---
+
+# 🚀 ESTRATEGIA DE DEPLOYMENT - APLICACIONES SEPARADAS
+
+## **🎯 ARQUITECTURA DEPLOYMENT**
+
+### **Concepto Clave**
+
+- **Desarrollo**: Monorepo (Turborepo)
+- **Producción**: Apps independientes (Coolify separado)
+
+### **Estructura Target**
+
+```
+VPS Coolify:
+├── App #1: Backend API (apps/api)
+├── App #2: Frontend Nuxt (apps/arabica-old)
+├── App #3: Dashboard Lab (apps/laboratorio)
+├── PostgreSQL: Shared database
+└── Cloudflare: Security + CDN layer
+```
+
+## **📦 APLICACIONES INDEPENDIENTES**
+
+### **Backend API** (apps/api)
+
+- **Puerto**: 3001
+- **Health**: `/api/health`
+- **Build**: `cd apps/api && yarn build`
+- **Start**: `yarn start`
+- **Dockerfile**: Independiente, solo deps API
+
+### **Frontend Nuxt** (apps/arabica-old)
+
+- **Puerto**: 3000
+- **Build**: `cd apps/arabica-old && yarn build`
+- **Start**: `yarn preview`
+- **SSR**: Habilitado
+- **Dockerfile**: Independiente, solo deps frontend
+
+### **Dashboard Laboratorio** (apps/laboratorio)
+
+- **Puerto**: 3002
+- **Build**: `cd apps/laboratorio && yarn build`
+- **Start**: `yarn start`
+- **Dockerfile**: Independiente, solo deps dashboard
+
+## **🗄️ ESTRATEGIA DE ALMACENAMIENTO**
+
+### **Opciones Evaluadas**
+
+#### **1. VPS Local Storage** (Simplicidad)
+
+```bash
+Pros:
+✅ Control total de archivos
+✅ Sin costos adicionales
+✅ Latencia mínima para VPS
+✅ Backup junto con BD
+
+Contras:
+❌ Sin CDN global
+❌ Backup manual requerido
+❌ Escalabilidad limitada
+
+Casos de uso: MVP, presupuesto limitado
+```
+
+#### **2. AWS S3 + CloudFront** (Enterprise)
+
+```bash
+Pros:
+✅ CDN global automático
+✅ Backup redundante automático
+✅ Escalabilidad infinita
+✅ Ecosystem maduro (Lambda, etc.)
+
+Contras:
+❌ Costos variables (egress fees)
+❌ Complejidad configuración
+❌ Vendor lock-in AWS
+
+Casos de uso: Scale enterprise, tráfico global
+```
+
+#### **3. Cloudflare R2** (Híbrido recomendado)
+
+```bash
+Pros:
+✅ Compatible API S3
+✅ Sin egress fees (vs S3)
+✅ Integración Cloudflare CDN
+✅ Costos predecibles
+
+Contras:
+❌ Menos maduro que S3
+❌ Menor ecosystem
+❌ Lock-in Cloudflare
+
+Casos de uso: Balance costo/funcionalidad
+```
+
+## **🌐 CLOUDFLARE INTEGRATION**
+
+### **Plan Gratuito Confirmado**
+
+```
+Funciones incluidas:
+✅ DDoS protection
+✅ SSL/TLS encryption
+✅ CDN básico
+✅ Analytics básico
+✅ Page Rules (3)
+
+NO incluye:
+❌ R2 Storage (plan pago)
+❌ Workers unlimited
+❌ Advanced security
+```
+
+### **Configuración Recomendada**
+
+```bash
+# Dominios
+arabicagc.com → Frontend Nuxt (puerto 3000)
+api.arabicagc.com → Backend API (puerto 3001)
+lab.arabicagc.com → Dashboard Lab (puerto 3002)
+
+# SSL
+Automático via Cloudflare + Let's Encrypt backup
+
+# Cache
+Static assets: Browser + Cloudflare CDN
+API responses: No cache (dynamic)
+```
+
+## **🖼️ OPTIMIZACIÓN DE IMÁGENES**
+
+### **Pipeline Requerido**
+
+```typescript
+Upload Image → WebP Conversion → Multiple Sizes → CDN Distribution
+
+Tamaños target:
+- thumbnail: 150x150
+- small: 400x300
+- medium: 800x600
+- large: 1200x900
+- original: Sin modificar
+
+Formatos:
+- WebP: Principal (browser moderno)
+- JPEG: Fallback (browser legacy)
+```
+
+### **Implementación Options**
+
+```bash
+# Opción 1: VPS Processing
+Sharp.js en backend API
+Procesar en upload
+Guardar múltiples tamaños
+
+# Opción 2: Cloudflare Image Resizing
+Plan Pro required ($20/mes)
+On-the-fly resizing
+Automatic WebP
+
+# Opción 3: AWS Lambda
+S3 trigger → Lambda resize → Multiple S3 objects
+Más complejo pero flexible
+```
+
+## **📊 RECOMENDACIÓN PARA MVP**
+
+### **Fase 1: MVP (Inmediato)**
+
+- **Storage**: VPS local con Sharp.js processing
+- **CDN**: Cloudflare gratuito para CSS/JS
+- **Deployment**: 3 apps separadas en Coolify
+- **Images**: WebP + JPEG fallback
+
+### **Fase 2: Scale (Post-MVP)**
+
+- **Storage**: Migrar a Cloudflare R2
+- **CDN**: R2 + Cloudflare integration
+- **Processing**: Evaluate Cloudflare Images vs custom
+- **Monitoring**: Upgrade Cloudflare plan si necesario
+
+### **Costos Estimados**
+
+```
+MVP (VPS only):
+- VPS: $20-40/mes
+- Cloudflare: $0/mes
+- Total: $20-40/mes
+
+Scale (R2):
+- VPS: $20-40/mes
+- Cloudflare R2: $0.015/GB storage + $0.36/million requests
+- Total: $25-50/mes (estimado 100GB + 1M requests)
+```
+
+## **🔧 CONFIGURACIÓN TÉCNICA**
+
+### **Variables de Entorno por App**
+
+```bash
+# Backend API
+DATABASE_URL=postgresql://[vps-managed]
+CLOUDFLARE_API_TOKEN=[if-using-r2]
+UPLOAD_STRATEGY=local|r2|s3
+IMAGE_SIZES=150,400,800,1200
+
+# Frontend Nuxt
+NUXT_API_BASE_URL=https://api.arabicagc.com
+NUXT_CDN_URL=https://cdn.arabicagc.com
+
+# Dashboard Lab
+NEXT_PUBLIC_API_URL=https://api.arabicagc.com
+```
+
+### **Dockerfiles Separados**
+
+Cada app tendrá su Dockerfile optimizado con solo las dependencias necesarias, sin monorepo dependencies.

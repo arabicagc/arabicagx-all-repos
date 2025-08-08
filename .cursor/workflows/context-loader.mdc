@@ -1,0 +1,120 @@
+---
+description:
+  globs:
+  alwaysApply: false
+---
+
+# 🧠 CARGA INTELIGENTE DE CONTEXTO
+
+## **🎯 CONTEXTO POR TIPO DE TAREA**
+
+### **Backend Development**
+
+**Cuando trabajar en**: `apps/api/**`
+
+```markdown
+Cargar automáticamente:
+
+- project-identity.mdc (terminología, usuarios prueba)
+- development-standards.mdc (sistema respuestas, JWT, Prisma)
+- backend-api.mdc (endpoints, validaciones, schema)
+```
+
+### **Frontend Development**
+
+**Cuando trabajar en**: `apps/arabica-old/**`
+
+```markdown
+Cargar automáticamente:
+
+- project-identity.mdc (terminología, stack)
+- development-standards.mdc (SSR, stores reactivos)
+- frontend-legacy.mdc (authService, migración Cockpit)
+```
+
+### **MVP Planning/Status**
+
+**Cuando consultar**: prioridades, estado, planificación
+
+```markdown
+Cargar automáticamente:
+
+- project-identity.mdc (estado actual, stack)
+- mvp-priorities.mdc (tareas críticas, progreso)
+- [solo si necesario] domains específicos
+```
+
+### **DevOps/Infrastructure**
+
+**Cuando trabajar en**: VPS, deployment, configuración
+
+```markdown
+Cargar automáticamente:
+
+- project-identity.mdc (arquitectura actual)
+- devops-infrastructure.mdc (VPS + Coolify)
+- development-standards.mdc (commands, tools)
+```
+
+### **Full Context** (Uso excepcional)
+
+**Solo para**: Auditorías, refactorización masiva, onboarding
+
+```markdown
+Cargar todos los archivos core + domains relevantes
+⚠️ Usar con moderación (alto costo contextual)
+```
+
+## **🔄 CONTEXTO DINÁMICO**
+
+### **Estado del Proyecto**
+
+- **Actualización**: Automática cada sesión
+- **Fuente**: Últimos commits, TODOs, progreso MVP
+- **Formato**: Estado condensado (máximo 200 líneas)
+
+### **Cambios Recientes**
+
+- **Tracking**: Últimos 3 cambios arquitectónicos importantes
+- **Versionado**: Semántico por dominio
+- **Rollback**: Capacidad de revertir contexto si es necesario
+
+## **⚡ OPTIMIZACIÓN DE PERFORMANCE**
+
+### **Líneas por Contexto**
+
+- **project-identity.mdc**: ~50 líneas
+- **development-standards.mdc**: ~80 líneas
+- **Cada domain**: ~60-80 líneas
+- **Total promedio**: 200-400 líneas (vs 1500+ anterior)
+
+### **Carga Selectiva**
+
+```markdown
+# Ejemplo: Trabajando en Dashboard Laboratorio
+
+Contexto cargado:
+✅ project-identity.mdc (terminología, usuarios prueba)
+✅ development-standards.mdc (JWT, sistema respuestas)
+✅ backend-api.mdc (endpoints, schema Prisma)
+✅ mvp-priorities.mdc (prioridad dashboard lab)
+
+❌ frontend-legacy.mdc (no relevante)
+❌ devops-infrastructure.mdc (no relevante)
+```
+
+## **🔧 SISTEMA DE REFERENCIAS**
+
+### **Cross-References**
+
+- `[project-identity]` → `.cursor/core/project-identity.mdc`
+- `[backend-api]` → `.cursor/domains/backend-api.mdc`
+- `[frontend-legacy]` → `.cursor/domains/frontend-legacy.mdc`
+- `[mvp-priorities]` → `.cursor/domains/mvp-priorities.mdc`
+- `[devops]` → `.cursor/domains/devops-infrastructure.mdc`
+
+### **Dynamic References**
+
+- `[schema-prisma]` → `apps/api/prisma/schema.prisma`
+- `[respuestas-api]` → `apps/api/src/helper/respuestas.ts`
+- `[auth-helper]` → `apps/api/src/lib/auth-helper.ts`

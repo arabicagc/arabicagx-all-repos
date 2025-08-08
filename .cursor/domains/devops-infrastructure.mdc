@@ -1,0 +1,183 @@
+# 🚀 DEVOPS & INFRAESTRUCTURA
+
+## **🏗️ CAMBIO ARQUITECTÓNICO (23/07/2025)**
+
+### **Decisión Estratégica**
+
+**Migración**: `Supabase + Vercel` → `VPS Self-Hosted + Coolify`
+
+**Beneficios confirmados**:
+
+- ✅ Control total infraestructura (sin vendor lock-in)
+- ✅ Costos predecibles (vs pricing por uso)
+- ✅ [Coolify features](https://coolify.io/): SSL automático, monitoring, push-to-deploy
+- ✅ Escalabilidad manual controlada
+
+## **📊 CONFIGURACIÓN ACTUAL**
+
+### **Desarrollo Local** ✅ OPERATIVO
+
+```bash
+# PostgreSQL local (YA IMPLEMENTADO)
+DATABASE_URL="postgresql://user:password@localhost:5432/arabicagc_dev"
+
+# Archivos locales
+UPLOAD_PATH="/uploads"
+
+# Desarrollo
+yarn dev:api         # Backend (puerto 3001)
+yarn dev:arabica-old # Frontend (puerto 3000)
+```
+
+### **Producción VPS (Pendiente)**
+
+```bash
+# VPS + Coolify (auto-generado)
+DATABASE_URL="postgresql://[coolify-managed]"
+UPLOAD_PATH="/var/www/arabicagc/uploads"
+
+# Deploy automático
+git push origin main → Coolify detecta → Build → Deploy
+```
+
+## **🎯 APLICACIONES A DEPLOYAR**
+
+### **Backend API** (`apps/api`)
+
+- **Tipo**: Next.js Application
+- **Puerto**: 3001
+- **Commands**: `yarn build` → `yarn start`
+- **Health**: `/api/health`
+
+### **Frontend Nuxt** (`apps/arabica-old`)
+
+- **Tipo**: Nuxt.js Application
+- **Puerto**: 3000
+- **Commands**: `yarn build` → `yarn preview`
+- **SSR**: Habilitado
+
+### **Dashboard Laboratorio** (`apps/laboratorio`)
+
+- **Tipo**: Next.js Application
+- **Puerto**: 3002
+- **Commands**: `yarn build` → `yarn start`
+
+## **📋 TAREAS DEVOPS INMEDIATAS**
+
+### **Configuración Local** ✅ COMPLETADO
+
+- [x] **PostgreSQL local** para desarrollo
+- [x] **Actualizar conexiones BD** en código (Supabase eliminado)
+- [ ] **Preparar Dockerfiles** para Coolify deployment
+
+### **Pre-Deployment**
+
+- [ ] **Contratar VPS** según especificaciones (2-4 cores, 4-8GB RAM, 50-100GB SSD)
+- [ ] **Instalar Coolify** en VPS
+- [ ] **Configurar PostgreSQL** en VPS
+- [ ] **Setup dominios**: arabicagc.com, api.arabicagc.com, lab.arabicagc.com
+
+### **Deployment Separado** (No Monorepo)
+
+- [ ] **Deploy apps/api** independiente (Coolify app #1)
+- [ ] **Deploy apps/arabica-old** independiente (Coolify app #2)
+- [ ] **Deploy apps/laboratorio** independiente (Coolify app #3)
+- [ ] **Configurar SSL** automático Let's Encrypt por app
+- [ ] **Setup health checks** individuales por servicio
+- [ ] **Configurar backups** automáticos BD centralizados
+
+## **🔧 ESPECIFICACIONES VPS**
+
+### **Mínimo MVP**
+
+- **CPU**: 2 cores
+- **RAM**: 4GB
+- **Storage**: 50GB SSD
+- **Bandwidth**: 2TB/mes
+
+### **Escalabilidad**
+
+- **CPU**: 4-8 cores
+- **RAM**: 8-16GB
+- **Storage**: 100-200GB SSD
+
+## **🌐 CLOUDFLARE INTEGRATION**
+
+### **Plan Gratuito Confirmado**
+
+- **Uso**: Seguridad + Performance (NO storage)
+- **Funciones**: DDoS protection, CDN, SSL
+- **Beneficio**: Reducir carga VPS + seguridad gratuita
+
+### **Arquitectura Target**
+
+```
+Usuario → Cloudflare (CDN + Security) → VPS (Apps + PostgreSQL + Files)
+```
+
+## **📁 ESTRATEGIA DE ARCHIVOS**
+
+### **Opciones por Evaluar**
+
+1. **VPS Local Storage** (Más simple)
+
+   - ✅ Pro: Control total, sin costos extra
+   - ❌ Con: Sin CDN global, backup manual
+
+2. **AWS S3 + CloudFront** (Enterprise)
+
+   - ✅ Pro: CDN global, backup automático
+   - ❌ Con: Costos variables, complejidad
+
+3. **Cloudflare R2** (Híbrido)
+   - ✅ Pro: Compatible S3, sin egress fees
+   - ❌ Con: Menos maduro que S3
+
+### **Optimizaciones Requeridas**
+
+- **WebP conversion**: Automática en upload
+- **Image resizing**: Múltiples tamaños
+- **CDN**: Para imágenes estáticas
+
+## **📊 MONITOREO COOLIFY**
+
+### **Métricas Automáticas**
+
+- CPU y RAM usage
+- Disk space
+- Database connections
+- Response times
+- Error rates
+
+### **Alertas Configurables**
+
+- **Discord/Telegram**: Notificaciones
+- **Email**: Alertas críticas
+- **Webhooks**: Integración CI/CD
+
+## **🔄 IMPACTO EN MVP**
+
+### **Funcionalidades Postergadas**
+
+- **Sistema archivos**: Post-contratar VPS
+- **File uploads**: Storage local en VPS
+- **CDN**: Implementación posterior
+
+### **Funcionalidades No Afectadas**
+
+- ✅ **Backend API**: PostgreSQL local funcionando
+- ✅ **Frontend**: SSR operativo
+- ✅ **Dashboard Lab**: Desarrollo local disponible
+- ✅ **Testing MVP**: Ambiente local completo
+
+## **📁 DOCUMENTACIÓN DEVOPS**
+
+**Referencias completas**:
+
+- `devops/README.md` - Estrategia completa
+- `devops/coolify-setup.md` - Guía configuración
+- `/devops/` - Documentación técnica completa
+
+- `devops/README.md` - Estrategia completa
+- `devops/coolify-setup.md` - Guía configuración
+- `/devops/` - Documentación técnica completa
